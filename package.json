@@ -1,0 +1,21 @@
+{
+  "name": "orbitsplit",
+  "version": "0.1.0",
+  "description": "Stellar milestone escrow and split payout for freelancers",
+  "main": "server.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "demo:testnet": "node scripts/demo-testnet.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0",
+    "express": "^5.3.0"
+  }
+}

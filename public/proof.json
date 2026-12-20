@@ -1,0 +1,65 @@
+{
+  "network": "Stellar testnet",
+  "generatedAt": "2026-12-20T14:02:55.898Z",
+  "accounts": {
+    "payer": "GAG75WE6IVOI4INEM5X4DQICTVMZDRN5P232NWEWMXSAEWTJYZK6JFCM",
+    "freelancer": "GA2XJUM3JWYV32VBNYRWPZ2LZSG6QIRYTH2KQOUYKB336CGWKFI3NTCY",
+    "designer": "GBGRHM3KKN367UQEYPVSPV6E5PF5FATUCQ4MXXVLWSLFIKZE6B56HUCI",
+    "reviewer": "GDDQM4IGE5QSFX2KO5MAPVNW754MAVJYENLAG4HK5I3ROMQPZIHI4G2I"
+  },
+  "invoice": {
+    "client": "OrbitSplit demo client",
+    "freelancer": "OrbitSplit demo freelancer",
+    "milestone": "Landing page and Stellar payment receipt",
+    "amountXlm": "25",
+    "dueAt": "2026-12-27T14:02:40.742Z"
+  },
+  "escrow": {
+    "invoiceHash": "a56936e1c9a26f759c10d532bcabb1a8df2a2e4b28110c93e877fcd323979060",
+    "claimableBalanceId": "0000000069bfc725172ef974c5ecf014b33e5e6b2a7bf3003342291852b0e906e850a4fc",
+    "transactionHash": "06ef84001524a436badca06b0f66e345922ac95b641af08bd48209d39734c9c9",
+    "ledger": 6350342
+  },
+  "claim": {
+    "transactionHash": "c21114fe3300ccfc2162a9dc419a970197bab0eb0f20bd5161e03b94cd7a9186",
+    "ledger": 6350343
+  },
+  "split": {
+    "splits": [
+      {
+        "name": "Freelancer",
+        "publicKey": "GA2XJUM3JWYV32VBNYRWPZ2LZSG6QIRYTH2KQOUYKB336CGWKFI3NTCY",
+        "percent": 60,
+        "stroops": 60000000,
+        "amountXlm": "6.0000000"
+      },
+      {
+        "name": "Designer",
+        "publicKey": "GBGRHM3KKN367UQEYPVSPV6E5PF5FATUCQ4MXXVLWSLFIKZE6B56HUCI",
+        "percent": 25,
+        "stroops": 25000000,
+        "amountXlm": "2.5000000"
+      },
+      {
+        "name": "Reviewer",
+        "publicKey": "GDDQM4IGE5QSFX2KO5MAPVNW754MAVJYENLAG4HK5I3ROMQPZIHI4G2I",
+        "percent": 15,
+        "stroops": 15000000,
+        "amountXlm": "1.5000000"
+      }
+    ],
+    "transactionHash": "d6de8c464b8848b90d82b8f31a4acebf9bc40f694cc22fab23ddb82292ee5237",
+    "ledger": 6350344
+  },
+  "finalBalancesXlm": {
+    "payer": "9964.9999600",
+    "freelancer": "10030.9999900",
+    "designer": "10002.5000000",
+    "reviewer": "10001.5000000"
+  },
+  "explorer": {
+    "escrow": "https://stellar.expert/explorer/testnet/tx/06ef84001524a436badca06b0f66e345922ac95b641af08bd48209d39734c9c9",
+    "claim": "https://stellar.expert/explorer/testnet/tx/c21114fe3300ccfc2162a9dc419a970197bab0eb0f20bd5161e03b94cd7a9186",
+    "split": "https://stellar.expert/explorer/testnet/tx/d6de8c464b8848b90d82b8f31a4acebf9bc40f694cc22fab23ddb82292ee5237"
+  }
+}
