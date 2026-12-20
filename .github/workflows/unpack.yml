@@ -1,0 +1,30 @@
+name: Unpack OrbitSplit
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract archive
+        run: |
+          mkdir -p /tmp/orbitsplit
+          unzip -q orbitsplit.zip -d /tmp/orbitsplit
+          src=/tmp/orbitsplit
+          if [ ! -f "$src/README.md" ]; then
+            found=$(find /tmp/orbitsplit -maxdepth 2 -name README.md | head -n 1)
+            if [ -n "$found" ]; then src=$(dirname "$found"); fi
+          fi
+          rsync -a --exclude node_modules --exclude .git --exclude orbitsplit.zip "$src"/ ./
+          rm -rf node_modules .git/modules orbitsplit.zip .github/workflows/unpack.yml
+          find . -type d -name node_modules -prune -exec rm -rf {} +
+          find . -type d -name .git -prune -exec rm -rf {} +
+      - name: Commit extracted files
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Add OrbitSplit project" || exit 0
+          git push
