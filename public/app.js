@@ -172,18 +172,4 @@ $('#split').addEventListener('click', (event) => run(event.currentTarget, '#spli
   showTx('#split-result', 'Split payout', result);
 }));
 
-fetch('proof.json')
-  .then((response) => {
-    if (!response.ok) throw new Error('proof missing');
-    return response.json();
-  })
-  .then((proof) => {
-    $('#proof-status').textContent = `Generated ${proof.generatedAt} on ${proof.network}. Escrow, claim, split, and USDC trustline transactions are verifiable below.`;
-    $('#proof-links').innerHTML = Object.entries(proof.explorer)
-      .map(([name, url]) => `<a href="${url}" target="_blank" rel="noreferrer">${name} transaction</a>`)
-      .join('');
-    $('#proof-json').textContent = JSON.stringify(proof, null, 2);
-  })
-  .catch(() => {
-    $('#proof-status').textContent = 'Proof file is not available in this build.';
-  });
+// Proof rendering lives in proof.js so it cannot be blocked by wallet SDK imports.

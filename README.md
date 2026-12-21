@@ -70,10 +70,11 @@ The proof script creates four testnet accounts, funds them with Friendbot, adds 
 
 - `public/index.html`, product UI.
 - `public/app.js`, Freighter signing, Horizon submission, escrow, claim, trustline, and split flows.
+- `public/proof.js`, independent proof rendering with a bundled static fallback, so wallet SDK loading can never hide the testnet proof.
 - `public/core.js`, asset config, BigInt split calculation, invoice canonicalization and hashing.
 - `scripts/usdc-proof.js`, reproducible USDC testnet proof.
 - `scripts/serve.js`, zero dependency static server.
-- `test/core.test.js`, unit tests for stroop preservation, amount parsing, USDC issuer, and invoice hashing.
+- `test/core.test.js` and `test/proof.test.js`, unit tests for stroop preservation, amount parsing, USDC issuer, invoice hashing, and proof rendering without wallet SDK imports.
 
 ## Honest limits
 

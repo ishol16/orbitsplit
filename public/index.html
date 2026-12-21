@@ -68,11 +68,51 @@
 
 <section id="proof" class="panel">
 <h2>Live Stellar testnet proof</h2>
-<p id="proof-status">Loading proof...</p>
-<div id="proof-links"></div>
-<pre id="proof-json"></pre>
+<p id="proof-status">Generated 2026-12-21T06:09:26.839Z on Stellar testnet. Escrow, claim, split, and USDC trustline transactions are verifiable below.</p>
+<div id="proof-links">
+<a href="https://stellar.expert/explorer/testnet/tx/baf2f251490177f7fe2989e952f373a7fc7b81ae083940e825f0e4f2527dd8f9" target="_blank" rel="noreferrer">usdcClaim transaction</a>
+<a href="https://stellar.expert/explorer/testnet/tx/8eaeb04a01651dff5e8a384d0fcaf252369498a2b30e42ec7450e39312ee504d" target="_blank" rel="noreferrer">usdcEscrow transaction</a>
+<a href="https://stellar.expert/explorer/testnet/tx/3542545f81d6ac0d541167d1e594cb73e196d77bb600147b58ffea145645d22d" target="_blank" rel="noreferrer">usdcSplit transaction</a>
+<a href="https://stellar.expert/explorer/testnet/tx/f9a85b7bb59ae5e015faf8561e9297fc0492b4094ad81250f78ef8f8ab955006" target="_blank" rel="noreferrer">usdcTrustline transaction</a>
+<a href="https://stellar.expert/explorer/testnet/tx/c21114fe3300ccfc2162a9dc419a970197bab0eb0f20bd5161e03b94cd7a9186" target="_blank" rel="noreferrer">xlmClaim transaction</a>
+<a href="https://stellar.expert/explorer/testnet/tx/06ef84001524a436badca06b0f66e345922ac95b641af08bd48209d39734c9c9" target="_blank" rel="noreferrer">xlmEscrow transaction</a>
+<a href="https://stellar.expert/explorer/testnet/tx/d6de8c464b8848b90d82b8f31a4acebf9bc40f694cc22fab23ddb82292ee5237" target="_blank" rel="noreferrer">xlmSplit transaction</a>
+</div>
+<details>
+<summary>Full proof JSON</summary>
+<pre id="proof-json">{
+  "explorer": {
+    "usdcClaim": "https://stellar.expert/explorer/testnet/tx/baf2f251490177f7fe2989e952f373a7fc7b81ae083940e825f0e4f2527dd8f9",
+    "usdcEscrow": "https://stellar.expert/explorer/testnet/tx/8eaeb04a01651dff5e8a384d0fcaf252369498a2b30e42ec7450e39312ee504d",
+    "usdcSplit": "https://stellar.expert/explorer/testnet/tx/3542545f81d6ac0d541167d1e594cb73e196d77bb600147b58ffea145645d22d",
+    "usdcTrustline": "https://stellar.expert/explorer/testnet/tx/f9a85b7bb59ae5e015faf8561e9297fc0492b4094ad81250f78ef8f8ab955006",
+    "xlmClaim": "https://stellar.expert/explorer/testnet/tx/c21114fe3300ccfc2162a9dc419a970197bab0eb0f20bd5161e03b94cd7a9186",
+    "xlmEscrow": "https://stellar.expert/explorer/testnet/tx/06ef84001524a436badca06b0f66e345922ac95b641af08bd48209d39734c9c9",
+    "xlmSplit": "https://stellar.expert/explorer/testnet/tx/d6de8c464b8848b90d82b8f31a4acebf9bc40f694cc22fab23ddb82292ee5237"
+  },
+  "generatedAt": "2026-12-21T06:09:26.839Z",
+  "network": "Stellar testnet",
+  "usdcFlow": {
+    "acquisitionDexPathPayment": "0fda4db00d22f1b562047f7716bfadf2358bae7ef6e60efca8da85da2f5c2b55",
+    "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+    "claim": "baf2f251490177f7fe2989e952f373a7fc7b81ae083940e825f0e4f2527dd8f9",
+    "claimableBalanceId": "00000000be554ca6ba4cc8450373b7e293a9bd40e6eb991a8f05770022a6e3d476edfe79",
+    "escrow": "8eaeb04a01651dff5e8a384d0fcaf252369498a2b30e42ec7450e39312ee504d",
+    "invoiceHash": "1812a2cfaa4a2bff6f0774a103e93f2f96264a545e5364bad288438b75d72b5a",
+    "split": "3542545f81d6ac0d541167d1e594cb73e196d77bb600147b58ffea145645d22d",
+    "trustline": "f9a85b7bb59ae5e015faf8561e9297fc0492b4094ad81250f78ef8f8ab955006"
+  },
+  "xlmFlow": {
+    "claim": "c21114fe3300ccfc2162a9dc419a970197bab0eb0f20bd5161e03b94cd7a9186",
+    "claimableBalanceId": "0000000069bfc725172ef974c5ecf014b33e5e6b2a7bf3003342291852b0e906e850a4fc",
+    "escrow": "06ef84001524a436badca06b0f66e345922ac95b641af08bd48209d39734c9c9",
+    "split": "d6de8c464b8848b90d82b8f31a4acebf9bc40f694cc22fab23ddb82292ee5237"
+  }
+}</pre>
+</details>
 </section>
 </main>
+<script src="proof.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
