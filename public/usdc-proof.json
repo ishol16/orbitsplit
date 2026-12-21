@@ -1,0 +1,83 @@
+{
+  "generatedAt": "2026-12-21T06:09:26.839Z",
+  "network": "Stellar testnet",
+  "asset": {
+    "code": "USDC",
+    "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+  },
+  "accounts": {
+    "client": "GA7DIYBGBOWJZAH7PP6FEK55T7IOOMO4QT2AQRYQZSZ52DJ6CAOKDCP6",
+    "freelancer": "GDEJXM34SPFDVCDE2TLBLEX2YGVQUWSJWSJDHWAKFUJRMMWTUQPTHGNJ",
+    "designer": "GDJ6AVO7F42NAICCLXQDQU7DFJO4A4GXW5A6UACYOMLHH3SSIAVNVQND",
+    "reviewer": "GATOH543PT53FNAYLW3AXQMV7U3GZJGDI2S62FE2GE6RP4VQ4QEAT4Z4"
+  },
+  "trustlines": {
+    "client": {
+      "hash": "f9a85b7bb59ae5e015faf8561e9297fc0492b4094ad81250f78ef8f8ab955006",
+      "ledger": 6361938
+    },
+    "freelancer": {
+      "hash": "a8a440ff40238947712b7c48f65496ed6effde91452f20a9bdd952038a93ae4f",
+      "ledger": 6361939
+    },
+    "designer": {
+      "hash": "6a9bd0b25b6dd7d2155a4757b17cc5a8cadb15b909f6dc7ef26530e67b81e22d",
+      "ledger": 6361940
+    },
+    "reviewer": {
+      "hash": "5568a8774735ccd7a5492a9cf445790f2e564b227494eaad69b5612c4910d57a",
+      "ledger": 6361941
+    }
+  },
+  "acquisition": {
+    "method": "DEX path payment XLM to Circle testnet USDC",
+    "hash": "0fda4db00d22f1b562047f7716bfadf2358bae7ef6e60efca8da85da2f5c2b55",
+    "ledger": 6361942
+  },
+  "clientUsdcBalanceAfterAcquisition": "5.0000000",
+  "explorer": {
+    "usdcTrustline": "https://stellar.expert/explorer/testnet/tx/f9a85b7bb59ae5e015faf8561e9297fc0492b4094ad81250f78ef8f8ab955006",
+    "usdcEscrow": "https://stellar.expert/explorer/testnet/tx/8eaeb04a01651dff5e8a384d0fcaf252369498a2b30e42ec7450e39312ee504d",
+    "usdcClaim": "https://stellar.expert/explorer/testnet/tx/baf2f251490177f7fe2989e952f373a7fc7b81ae083940e825f0e4f2527dd8f9",
+    "usdcSplit": "https://stellar.expert/explorer/testnet/tx/3542545f81d6ac0d541167d1e594cb73e196d77bb600147b58ffea145645d22d"
+  },
+  "usdcFlow": {
+    "invoiceHash": "1812a2cfaa4a2bff6f0774a103e93f2f96264a545e5364bad288438b75d72b5a",
+    "claimableBalanceId": "00000000be554ca6ba4cc8450373b7e293a9bd40e6eb991a8f05770022a6e3d476edfe79",
+    "escrow": {
+      "hash": "8eaeb04a01651dff5e8a384d0fcaf252369498a2b30e42ec7450e39312ee504d",
+      "ledger": 6361943
+    },
+    "claim": {
+      "hash": "baf2f251490177f7fe2989e952f373a7fc7b81ae083940e825f0e4f2527dd8f9",
+      "ledger": 6361944
+    },
+    "split": {
+      "hash": "3542545f81d6ac0d541167d1e594cb73e196d77bb600147b58ffea145645d22d",
+      "ledger": 6361945,
+      "splits": [
+        {
+          "name": "Freelancer",
+          "percent": 60,
+          "publicKey": "GDEJXM34SPFDVCDE2TLBLEX2YGVQUWSJWSJDHWAKFUJRMMWTUQPTHGNJ",
+          "stroops": "30000000",
+          "amount": "3.0000000"
+        },
+        {
+          "name": "Designer",
+          "percent": 25,
+          "publicKey": "GDJ6AVO7F42NAICCLXQDQU7DFJO4A4GXW5A6UACYOMLHH3SSIAVNVQND",
+          "stroops": "12500000",
+          "amount": "1.2500000"
+        },
+        {
+          "name": "Reviewer",
+          "percent": 15,
+          "publicKey": "GATOH543PT53FNAYLW3AXQMV7U3GZJGDI2S62FE2GE6RP4VQ4QEAT4Z4",
+          "stroops": "7500000",
+          "amount": "0.7500000"
+        }
+      ]
+    }
+  }
+}

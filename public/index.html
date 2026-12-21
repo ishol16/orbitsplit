@@ -1,42 +1,78 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OrbitSplit, Stellar milestone escrow</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrbitSplit, Stellar milestone escrow</title>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{"imports":{"@stellar/stellar-sdk":"https://esm.sh/@stellar/stellar-sdk@17.5.0","@stellar/freighter-api":"https://esm.sh/@stellar/freighter-api@6.0.1"}}
+</script>
 </head>
 <body>
-  <main>
-    <nav><strong>OrbitSplit</strong><span>Stellar testnet</span></nav>
-    <section class="hero">
-      <p class="eyebrow">Milestone escrow, split payout, public receipt</p>
-      <h1>Get paid for the milestone, not the promise.</h1>
-      <p>OrbitSplit locks a freelancer milestone in a Stellar claimable balance, anchors the invoice hash in the transaction memo, then splits team payout in one verifiable transaction.</p>
-      <div class="actions"><a href="#proof">View live proof</a><a class="ghost" href="#calculator">Try split calculator</a></div>
-    </section>
-    <section class="grid">
-      <article><h2>1. Lock</h2><p>Client creates a claimable balance for the freelancer. Client refund opens only after the deadline predicate.</p></article>
-      <article><h2>2. Prove</h2><p>The invoice is hashed locally. Only the SHA-256 hash goes on chain as the memo.</p></article>
-      <article><h2>3. Split</h2><p>Freelancer, designer, and reviewer are paid in one Stellar transaction with exact stroop rounding.</p></article>
-    </section>
-    <section id="calculator" class="panel">
-      <h2>Split calculator</h2>
-      <label>Total XLM <input id="total" type="number" min="0" step="0.0000001" value="100"></label>
-      <div class="split-inputs">
-        <label>Freelancer % <input class="percent" data-name="Freelancer" type="number" value="60"></label>
-        <label>Designer % <input class="percent" data-name="Designer" type="number" value="25"></label>
-        <label>Reviewer % <input class="percent" data-name="Reviewer" type="number" value="15"></label>
-      </div>
-      <output id="result"></output>
-    </section>
-    <section id="proof" class="panel">
-      <h2>Live Stellar testnet proof</h2>
-      <p id="proof-status">Loading proof...</p>
-      <div id="proof-links"></div>
-      <pre id="proof-json"></pre>
-    </section>
-  </main>
-  <script src="app.js"></script>
+<main>
+<nav><strong>OrbitSplit</strong><span>Stellar testnet</span></nav>
+<section class="hero">
+<p class="eyebrow">Milestone escrow, split payout, public receipt</p>
+<h1>Get paid for the milestone, not the promise.</h1>
+<p>Lock a freelancer milestone in a Stellar claimable balance, anchor the invoice hash, then split team payout in one verifiable transaction. Sign in your own Freighter wallet, the app never sees a secret key.</p>
+<div class="actions"><button id="connect">Connect Freighter</button><a class="ghost" href="#proof">View live proof</a></div>
+<p id="wallet-status" class="status">Wallet not connected. Freighter must be set to Testnet.</p>
+</section>
+
+<section class="grid">
+<article><h2>1. Lock</h2><p>Client creates a claimable balance in XLM or Circle testnet USDC. Refund opens only after the deadline predicate.</p></article>
+<article><h2>2. Prove</h2><p>The invoice is hashed in the browser. Only the SHA-256 hash goes on chain as the memo.</p></article>
+<article><h2>3. Split</h2><p>Team members are paid atomically in one multi operation Stellar transaction.</p></article>
+</section>
+
+<section class="panel" id="escrow">
+<h2>Create milestone escrow</h2>
+<label>Asset
+<select id="asset"><option value="XLM">XLM</option><option value="USDC">USDC, Circle testnet issuer</option></select>
+</label>
+<label>Amount <input id="amount" type="number" min="0" step="0.0000001" value="25"></label>
+<label>Freelancer public key <input id="freelancer" placeholder="G..." autocomplete="off"></label>
+<label>Milestone <input id="milestone" value="Landing page delivery"></label>
+<label>Refund opens after <input id="refund-at" type="datetime-local"></label>
+<div class="actions">
+<button id="trustline" class="secondary">Add USDC trustline</button>
+<button id="create-escrow">Sign and create escrow</button>
+</div>
+<p class="hint">USDC needs a trustline on both client and freelancer accounts, plus testnet USDC from the Circle faucet. XLM needs no trustline.</p>
+<output id="escrow-result"></output>
+</section>
+
+<section class="panel">
+<h2>Claim milestone</h2>
+<label>Claimable balance ID <input id="balance-id" placeholder="00000000..." autocomplete="off"></label>
+<button id="claim">Sign and claim</button>
+<output id="claim-result"></output>
+</section>
+
+<section class="panel" id="calculator">
+<h2>Split payout</h2>
+<label>Total <input id="total" type="number" min="0" step="0.0000001" value="100"></label>
+<div class="split-inputs">
+<label>Freelancer % <input class="percent" data-name="Freelancer" type="number" value="60"></label>
+<label>Designer % <input class="percent" data-name="Designer" type="number" value="25"></label>
+<label>Reviewer % <input class="percent" data-name="Reviewer" type="number" value="15"></label>
+</div>
+<label>Recipient public keys, one per line in the same order
+<textarea id="recipients" rows="3" placeholder="G...&#10;G...&#10;G..."></textarea>
+</label>
+<output id="result"></output>
+<button id="split">Sign and split payout</button>
+<output id="split-result"></output>
+</section>
+
+<section id="proof" class="panel">
+<h2>Live Stellar testnet proof</h2>
+<p id="proof-status">Loading proof...</p>
+<div id="proof-links"></div>
+<pre id="proof-json"></pre>
+</section>
+</main>
+<script type="module" src="app.js"></script>
 </body>
 </html>
